@@ -42,19 +42,39 @@ python app.py
 
 7. Open http://127.0.0.1:5000 in your browser.
 
+### Running the tests
+
+Install the project dependencies from the `starter` directory (this also
+installs pytest):
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the test suite from the repository root:
+
+```bash
+python -m pytest
+```
+
+You can also run it from `starter` with `python -m pytest`.
+The leaderboard and theme storage tests additionally use Node.js; they are skipped if it is unavailable.
+
 ## Project Instructions
 
 Use GitHub Copilot to refactor the code for this game to add more advanced features. The goal is to create a more modern and maintainable codebase and add additional functionality to the final product. You can use any combination of code completion and chat features, like Ask, Edit, or Agent modes.
 
 - Errors should be handled gracefully with appropriate messages to the user.
 - Implement a Sudoku board generator that creates a valid Sudoku puzzle with a unique solution.
-- Add a timer to track how long it takes to solve the puzzle.
+- The timer starts with each new puzzle and stops when the board is correctly completed.
 - Implement a solution checker that verifies if the user's solution is correct using event delegation.
-- Add a difficulty selector to allow users to choose between easy, medium, and hard puzzles.
-- Add a hint feature that provides clues for the user that are noted with unique colors.
-- Add a check puzzle button that checks the current state of the board against the solution.
-- User should get immediate feedback on their input, such as highlighting invalid entries.
-- Top 10 scores should be saved in local storage and displayed on the page with the user's name, time taken, hints used, and difficulty level.
-- The game should be responsive and work well on both desktop and mobile devices.
+- The difficulty selector offers Easy, Medium, and Hard puzzles with 45, 35, and 30 target starting clues, respectively.
+- Dark Mode applies a high-contrast color theme and restores the saved browser preference.
+- Prefilled clues are locked in the board and rejected if changed in a submitted solution.
+- The Hint button fills and locks one correct empty cell and tracks hints used.
+- The Check button highlights filled entries that differ from the solution without revealing correct answers.
+- Entries that duplicate a value in the same row, column, or 3×3 box are highlighted with feedback.
+- The Top 10 leaderboard is stored in browser localStorage and sorted by completion time, with each player's name, time, hints used, and difficulty.
+- The game uses a responsive nine-column layout on desktop, tablet, and mobile, with alternating shading across its 3×3 boxes.
 - UI colors should be visually appealing and accessible.
-- Completed and correct puzzles should display a congratulatory message with the time taken and hints used and ask for the user's name for Top 10 times.
+- Display congratulations only when every cell is filled correctly.
